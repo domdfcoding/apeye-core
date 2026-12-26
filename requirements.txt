@@ -1,2 +1,2 @@
 domdf-python-tools>=2.6.0
-idna>=2.5
+idna<3.12,>=2.5
