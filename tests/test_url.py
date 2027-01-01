@@ -583,6 +583,10 @@ class _TestURL(ABC):
 					("www.bbc.co.uk:80", 80),
 					("www.bbc.co.uk:8080", 8080),
 					("www.bbc.co.uk:443", 443),
+					("http://[::1]/index", None),
+					("http://[::1]:8080/index", 8080),
+					("https://user:pass@example.com/", None),
+					("https://user:pass@[2001:db8::1]:443/", 443),
 					("/programmes/b006qtlx/episodes", None),
 					],
 			)
