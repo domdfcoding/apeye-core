@@ -282,10 +282,11 @@ class URL(os.PathLike):
 		.. versionadded:: 0.7.0
 		"""
 
-		if ':' not in self.netloc:
+		host = self.netloc.rpartition('@')[2]
+		if host.endswith(']') or ':' not in host:
 			return None
-		else:
-			return int(self.netloc.split(':')[-1])
+
+		return int(host.rpartition(':')[2])
 
 	@classmethod
 	def from_parts(
